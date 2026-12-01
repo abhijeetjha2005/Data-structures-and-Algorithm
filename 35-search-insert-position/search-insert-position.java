@@ -5,16 +5,15 @@ class Solution {
         int e=n-1;
         int ans=n;
         while(s<=e){
-            int mid =s+(e-s)/2;
+            int mid=s+(e-s)/2;
             if(nums[mid]==target){
                 return mid;
-            }else if(nums[mid]>target){
-                ans =mid;
-                e= mid-1;
-            }else{
+            }else if(nums[mid]<target){
                 s=mid+1;
+            }else{
+                e=mid-1;
             }
         }
-        return ans;
+        return s;
     }
 }
