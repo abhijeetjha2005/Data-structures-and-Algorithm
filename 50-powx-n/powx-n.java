@@ -1,21 +1,24 @@
 class Solution {
-    public double power(double x,long n){
-        if(n==0){
+    public double pow(double x,long power){
+           if(power==0){
             return 1;
         }
-        double half=power(x,n/2);
-        double res=half*half;
-         if(n%2!=0){
-            res=res*x;
-         }
-     return res;
+       double half=pow(x,power/2);
+       double ans=half*half;
+       if(power%2==0){
+        return ans;
+       }else{
+        return x*ans;
+       }
     }
     public double myPow(double x, int n) {
-   long pow=n;
-        if(pow<0){
-            return 1/power(x,-pow);
-            // pow=-pow;
-        }
- return    power(x,pow);
+    long power=n;
+     if(power<0){
+        power=-power;
+        return 1.0/pow(x,power);
+     }
+
+     return pow(x,power);
+
+      }
     }
-}
